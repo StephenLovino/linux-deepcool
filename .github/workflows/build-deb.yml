@@ -1,0 +1,24 @@
+name: build-deb
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+jobs:
+  deb:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Build package
+        run: |
+          chmod +x packaging/build-deb.sh
+          ./packaging/build-deb.sh
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: deepcool-linux-deb
+          path: dist/*.deb
