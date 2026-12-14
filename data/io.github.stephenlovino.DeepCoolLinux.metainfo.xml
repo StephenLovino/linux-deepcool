@@ -46,6 +46,13 @@
   </provides>
   <update_contact>StephenLovino@users.noreply.github.com</update_contact>
   <releases>
+    <release version="1.0.1" date="2026-12-15">
+      <description>
+        <p>Opens the UI in a standalone app window (Chromium --app mode with a
+        dedicated profile) instead of a browser tab; app icon now uses the
+        DeepCool mark.</p>
+      </description>
+    </release>
     <release version="1.0.0" date="2026-12-15">
       <description>
         <p>Initial release: official DeepCool app UI on Linux, AK500S-DIGITAL

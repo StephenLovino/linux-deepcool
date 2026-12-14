@@ -1,14 +1,16 @@
 #!/usr/bin/env bash
 #
 # deepcool-linux — launcher.
-# Makes sure the display/UI daemon is running, then opens the dashboard.
-# Safe to run repeatedly: if the daemon is already up, it just opens the page.
+# Keeps the display/UI daemon running, then opens the UI in its own
+# standalone app window (Chromium --app mode with a dedicated profile, so it
+# is a separate window, not a tab inside your normal browser).
 #
 set -u
 
 PORT="${DEEPCOOL_PORT:-8422}"
 APP_DIR="${DEEPCOOL_APP_DIR:-/opt/deepcool-linux}"
 LOG_DIR="${XDG_STATE_HOME:-$HOME/.local/state}/deepcool-linux"
+PROFILE_DIR="${XDG_DATA_HOME:-$HOME/.local/share}/deepcool-linux/browser-profile"
 
 port_open() {
   (exec 3<>"/dev/tcp/127.0.0.1/${PORT}") 2>/dev/null && { exec 3>&-; return 0; }
@@ -46,8 +48,34 @@ else
 fi
 
 URL="http://127.0.0.1:${PORT}/"
+
+# Standalone app window: Chromium-family browser in --app mode with its own
+# profile directory, so the UI opens in a dedicated window instead of a tab
+# in the browser you already have running.
+open_app_window() {
+  local b
+  for b in google-chrome chromium chromium-browser brave-browser microsoft-edge-stable; do
+    command -v "$b" >/dev/null 2>&1 || continue
+    mkdir -p "$PROFILE_DIR" 2>/dev/null || true
+    "$b" --app="$URL" \
+         --user-data-dir="$PROFILE_DIR" \
+         --class=DeepCoolLinux \
+         --window-size=1280,800 \
+         --no-default-browser-check \
+         --no-first-run \
+         >/dev/null 2>&1 &
+    return 0
+  done
+  return 1
+}
+
+if open_app_window; then
+  exit 0
+fi
+
+# Fallback: no Chromium-family browser found — hand the URL to the system browser.
 if command -v xdg-open >/dev/null 2>&1; then
-  xdg-open "$URL" >/dev/null 2>&1 || true
+  xdg-open "$URL" >/dev/null 2>&1 || echo "Open $URL in your browser." >&2
 else
   echo "Open $URL in your browser."
 fi

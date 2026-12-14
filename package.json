@@ -1,6 +1,6 @@
 {
   "name": "deepcool-linux",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "The official DeepCool app UI, running natively on Linux, with AK500S-DIGITAL display control",
   "license": "GPL-3.0-or-later",
   "author": "Stephen Lovino",

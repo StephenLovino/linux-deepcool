@@ -20,4 +20,6 @@ renderer. Those files:
 
 "DeepCool", "AK500S" and related product names are trademarks of their
 respective owner. This project is not affiliated with or endorsed by DeepCool.
-The application icon is original artwork.
+The application icon embeds the DeepCool logo mark, extracted from
+the official app for identification purposes only; it remains the property of
+DeepCool.
