@@ -1,0 +1,12 @@
+[Unit]
+Description=DeepCool Linux display daemon
+Documentation=https://github.com/StephenLovino/linux-deepcool
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/node /opt/deepcool-linux/src/deepcool-ui.js
+Restart=on-failure
+RestartSec=3
+
+[Install]
+WantedBy=default.target

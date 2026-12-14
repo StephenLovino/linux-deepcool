@@ -1,0 +1,16 @@
+Package: deepcool-linux
+Version: @VERSION@
+Architecture: all
+Maintainer: Stephen Lovino <StephenLovino@users.noreply.github.com>
+Depends: nodejs (>= 18)
+Suggests: dmidecode, p7zip-full
+Section: utils
+Priority: optional
+Homepage: https://github.com/StephenLovino/linux-deepcool
+Description: DeepCool cooler control and dashboard for Linux
+ Serves the official DeepCool desktop UI natively on Linux and drives the
+ AK500S-DIGITAL (USB 3633:0004) cooler display: CPU temperature and usage,
+ GPU/memory/disk/network stats, and the app's settings pages.
+ The UI assets are DeepCool's proprietary files; they are not shipped with
+ this package — extract them from the official app you own by running
+ deepcool-get-renderer once. See /opt/deepcool-linux/NOTICE.md.

@@ -1,0 +1,3 @@
+# Grant the logged-in desktop user access to DeepCool USB HID devices
+# (AK500S-DIGITAL: USB 3633:0004). Installed to /etc/udev/rules.d/ by the package.
+SUBSYSTEM=="hidraw", ATTRS{idVendor}=="3633", MODE="0660", GROUP="plugdev", TAG+="uaccess"

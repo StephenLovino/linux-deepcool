@@ -1,0 +1,53 @@
+#!/usr/bin/env bash
+#
+# deepcool-linux — launcher.
+# Makes sure the display/UI daemon is running, then opens the dashboard.
+# Safe to run repeatedly: if the daemon is already up, it just opens the page.
+#
+set -u
+
+PORT="${DEEPCOOL_PORT:-8422}"
+APP_DIR="${DEEPCOOL_APP_DIR:-/opt/deepcool-linux}"
+LOG_DIR="${XDG_STATE_HOME:-$HOME/.local/state}/deepcool-linux"
+
+port_open() {
+  (exec 3<>"/dev/tcp/127.0.0.1/${PORT}") 2>/dev/null && { exec 3>&-; return 0; }
+  return 1
+}
+
+if port_open; then
+  # daemon already running (systemd user service or a manual start)
+  :
+else
+  NODE_BIN="${DEEPCOOL_NODE:-node}"
+  if ! command -v "$NODE_BIN" >/dev/null 2>&1; then
+    echo "deepcool-linux: Node.js not found (sudo apt install nodejs)." >&2
+    exit 1
+  fi
+  if [ ! -f "$APP_DIR/src/deepcool-ui.js" ]; then
+    echo "deepcool-linux: $APP_DIR/src/deepcool-ui.js not found — is the package installed?" >&2
+    exit 1
+  fi
+  if [ ! -f "$APP_DIR/renderer/index.html" ] && \
+     [ ! -f "$HOME/.local/share/deepcool-linux/renderer/index.html" ]; then
+    echo "deepcool-linux: UI assets not installed yet — run: deepcool-get-renderer" >&2
+  fi
+  mkdir -p "$LOG_DIR"
+  setsid nohup "$NODE_BIN" "$APP_DIR/src/deepcool-ui.js" --port "$PORT" \
+    >>"$LOG_DIR/daemon.log" 2>&1 &
+  for _ in $(seq 1 25); do
+    port_open && break
+    sleep 0.2
+  done
+  if ! port_open; then
+    echo "deepcool-linux: daemon did not start — see $LOG_DIR/daemon.log" >&2
+    exit 1
+  fi
+fi
+
+URL="http://127.0.0.1:${PORT}/"
+if command -v xdg-open >/dev/null 2>&1; then
+  xdg-open "$URL" >/dev/null 2>&1 || true
+else
+  echo "Open $URL in your browser."
+fi

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="16" height="16" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+  <g fill="currentColor">
+    <path d="M8 8 C 9 4 13 3 14 5 C 15 7 12 9 9 9 C 8.5 9 8.2 8.6 8 8 Z"/>
+    <path d="M8 8 C 9 4 13 3 14 5 C 15 7 12 9 9 9 C 8.5 9 8.2 8.6 8 8 Z" transform="rotate(90 8 8)"/>
+    <path d="M8 8 C 9 4 13 3 14 5 C 15 7 12 9 9 9 C 8.5 9 8.2 8.6 8 8 Z" transform="rotate(180 8 8)"/>
+    <path d="M8 8 C 9 4 13 3 14 5 C 15 7 12 9 9 9 C 8.5 9 8.2 8.6 8 8 Z" transform="rotate(270 8 8)"/>
+    <circle cx="8" cy="8" r="1.6"/>
+  </g>
+</svg>

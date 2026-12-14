@@ -1,0 +1,19 @@
+# build output
+dist/
+.build/
+
+# DeepCool UI assets — proprietary, extracted per-user, never committed
+renderer/
+
+# local state / logs
+ui-state.json
+*.log
+node_modules/
+
+# python
+__pycache__/
+
+# editors / OS
+.vscode/
+.idea/
+.DS_Store

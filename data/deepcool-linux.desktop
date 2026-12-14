@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=DeepCool Linux
+Comment=Control your DeepCool cooler display and settings on Linux
+Exec=deepcool-linux
+Icon=io.github.stephenlovino.DeepCoolLinux
+Terminal=false
+Categories=System;Monitor;HardwareSettings;
+StartupNotify=true
+Keywords=DeepCool;AK500S;cooler;liquid;AIO;fan;temperature;RGB;hardware;

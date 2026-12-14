@@ -1,0 +1,31 @@
+#!/bin/sh
+set -e
+
+RULES_SRC="/opt/deepcool-linux/udev/99-deepcool-linux.rules"
+RULES_DST="/etc/udev/rules.d/99-deepcool-linux.rules"
+
+if [ -f "$RULES_SRC" ] && [ ! -f "$RULES_DST" ]; then
+  install -Dm644 "$RULES_SRC" "$RULES_DST" 2>/dev/null || \
+    { mkdir -p /etc/udev/rules.d && cp "$RULES_SRC" "$RULES_DST"; }
+fi
+
+if command -v udevadm >/dev/null 2>&1; then
+  udevadm control --reload-rules >/dev/null 2>&1 || true
+  udevadm trigger --subsystem-match=hidraw >/dev/null 2>&1 || true
+fi
+
+if [ "${1:-}" = "configure" ]; then
+  cat <<'MSG'
+
+  DeepCool Linux installed.
+
+  1. (Re)plug your DeepCool device so the udev rule takes effect.
+  2. Install the UI assets once (they are DeepCool's proprietary files and
+     are not shipped with this package):  deepcool-get-renderer
+  3. Launch "DeepCool Linux" from your app menu, or run:  deepcool-linux
+  4. Optional autostart:  systemctl --user enable --now deepcool-linux.service
+
+MSG
+fi
+
+exit 0

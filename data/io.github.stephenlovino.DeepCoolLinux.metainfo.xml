@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>io.github.stephenlovino.DeepCoolLinux</id>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>GPL-3.0-or-later</project_license>
+  <name>DeepCool Linux</name>
+  <summary>Run the DeepCool app UI natively on Linux</summary>
+  <description>
+    <p>
+      DeepCool Linux serves the official DeepCool desktop interface natively on
+      Linux and drives the AK500S-DIGITAL cooler's LCD display: live CPU
+      temperature and usage, GPU stats, memory, disk and network throughput,
+      and the app's own settings pages.
+    </p>
+    <p>
+      The interface is DeepCool's own renderer, extracted from the official app
+      you own — the asset files are proprietary and are not distributed with
+      this project. A small zero-dependency Node backend answers the app's IPC
+      channels with real Linux sensor data and writes verified HID packets to
+      the device.
+    </p>
+    <p>
+      This project is not affiliated with or endorsed by DeepCool.
+    </p>
+  </description>
+  <developer id="io.github.stephenlovino">
+    <name>Stephen Lovino</name>
+  </developer>
+  <url type="homepage">https://github.com/StephenLovino/linux-deepcool</url>
+  <url type="bugtracker">https://github.com/StephenLovino/linux-deepcool/issues</url>
+  <launchable type="desktop-id">deepcool-linux.desktop</launchable>
+  <categories>
+    <category>System</category>
+    <category>Monitor</category>
+  </categories>
+  <keywords>
+    <keyword>DeepCool</keyword>
+    <keyword>AK500S</keyword>
+    <keyword>cooler</keyword>
+    <keyword>fan</keyword>
+    <keyword>temperature</keyword>
+    <keyword>hardware</keyword>
+  </keywords>
+  <provides>
+    <binary>deepcool-linux</binary>
+  </provides>
+  <update_contact>StephenLovino@users.noreply.github.com</update_contact>
+  <releases>
+    <release version="1.0.0" date="2026-12-15">
+      <description>
+        <p>Initial release: official DeepCool app UI on Linux, AK500S-DIGITAL
+        display control, .deb packaging with desktop entry and systemd user
+        service.</p>
+      </description>
+    </release>
+  </releases>
+</component>
